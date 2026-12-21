@@ -1,7 +1,7 @@
 # BizHQ Plan
 
 **Owner:** Terrence Lee (TeeLee Biz)
-**Last updated:** 2026-09-29
+**Last updated:** 2026-12-21
 **Purpose:** Single source of truth for BizHQ work. Any Claude session working on BizHQ or this site reads this file first, then verifies live state before acting.
 
 ---
@@ -35,11 +35,12 @@
 
 **Shared with InvoicePro, so changes affect both apps:** Edge Functions `send-invoice` and `send-receipt`. **Always pass `verify_jwt: false` explicitly when redeploying these two.**
 
-**Brand palette:**
-- Olive `#6B7A2F`: chrome only (headers, nav, status bar, borders).
-- Gold `#E8A020`: every button, CTA and active state, always with dark ink text `#2D1B0E`, never white.
-- Secondary text: `#5A4A3A` and `#6B5B4E`.
-- Dark olive status bar: `#3E471B`.
+**Brand palette (2026-12-21, "Powder Sky Gold", sister of InvoicePro's "Powder Sky"):**
+- Background `#EDF2F6`, white cards with `#C9D6E2` borders.
+- Headers deep navy `#162240` with a 2px gold `#E1BE7D` bottom line; logo "Biz" white + "HQ" gold, Georgia serif.
+- Primary buttons gold `#E1BE7D` with navy `#162240` text. Money amounts `#8A6A26`.
+- Status: Paid `#5F7030`, Pending `#8A6A26`, Overdue `#B3412E`.
+- InvoicePro uses header `#214C80`, olive `#5F7030` buttons, background `#E6F0F6`.
 
 ---
 
@@ -58,6 +59,8 @@
 | 2026-09-29 | Inactive `claude/settings.json` (created without the dot) deleted | Same change |
 | 2026-09-29 | **Root cause of the `ExpoAsset` crash found and fixed on Terrence's PC.** `npx expo-doctor` showed (1) missing peer dependency `expo-asset` required by `expo-audio`, and (2) stray SDK-57 copies of `expo-asset`/`expo-constants` in `node_modules`. Fixed with `npx expo install expo-asset expo-constants` + `npx expo install --fix` → **18/18 checks passed**. Committed locally as `c112096`. Earlier builds used the old commit `c618051`; the three newest EAS builds use `c112096`. | expo-doctor output; EAS build list |
 | 2026-09-29 | Phone connection issue solved with `npx expo start --tunnel` (LAN on `192.168.50.225:8081` was unreachable) | "iOS Bundled" in Metro log |
+| 2026-12-21 | `CLAUDE.md` added with the working rules | This commit |
+| 2026-12-21 | Combined legal pages live; BizHQ EAS preview build + EAS Update (preview channel); Powder Sky Gold recolor shipped OTA | Thread notes; EAS update b0be0701 |
 | 2026-09-29 | **Voice mic feature working end to end on iPhone.** Speech → text in BizHQ AI chat → AI reply shown and spoken. `bizhq-transcribe` returned 200 twice at 02:17 UTC, so `OPENAI_API_KEY` is set. | Terrence's test + Supabase function logs |
 
 ---
@@ -66,11 +69,9 @@
 
 | # | Item | Status / what's needed |
 |---|---|---|
-| 1 | **Add `CLAUDE.md`** with the working rules from Section 1, so every session loads them automatically | Next step. Claude does it. |
 | 4 | **Remove Edge Function `temp-stripe-mode-check`** (leftover diagnostic, still ACTIVE) | Supabase tools can't delete functions. Terrence clicks delete in the Supabase dashboard; Claude gives the exact steps. |
 | 5 | **Stray `App.js` in this public website repo** (older BizHQ app copy) | Recommend removing it from the website repo. Needs Terrence's yes. |
 | 8 | **Stripe is in LIVE mode.** Payment chain untested. | Terrence decides: small real charge, or a Stripe test key. |
-| 9 | `sms_suppressions` table has RLS enabled but no policy | Needs Terrence's direction. |
 | 10 | "Proposals label spacing" bug | Can't be seen in the code. Needs a screenshot from Terrence. |
 | 11 | Supabase advisor housekeeping (unused indexes, duplicate permissive policies, `auth_rls_initplan`, leaked-password protection) | Low priority. |
 
