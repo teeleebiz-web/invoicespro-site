@@ -6,10 +6,10 @@
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
     :root {
-      --clay: #C4622D; --clay-pale: #FFD4B8; --clay-light: #E8A87C;
-      --cream: #FFFBF5; --card: #FFF8F0; --card-alt: #FFF0E0;
-      --border: #E8D4BC; --border-light: #F0DCC8;
-      --text-dark: #2D1B0E; --text-mid: #8B4A20; --text-mute: #9B8574;
+      --clay: #214C80; --clay-pale: #CFE2EE; --clay-light: #7FB3CF;
+      --cream: #E6F0F6; --card: #FFFFFF; --card-alt: #EEF4F8;
+      --border: #C5DBE8; --border-light: #D8E6EF;
+      --text-dark: #162240; --text-mid: #4A5A70; --text-mute: #5E6B80;
       --white: #FFFFFF;
     }
     html { scroll-behavior: smooth; }
@@ -21,6 +21,7 @@
     .nav-links { display: flex; gap: 28px; align-items: center; }
     .nav-links a { text-decoration: none; font-size: 14px; color: var(--text-mid); font-weight: 500; transition: color 0.2s; }
     .nav-links a:hover { color: var(--clay); }
+    .nav-links a.nav-cta, .nav-links a.nav-cta:hover { color: var(--white); }
     .nav-cta { background: var(--clay); color: var(--white); padding: 9px 22px; border-radius: 22px; text-decoration: none; font-size: 14px; font-weight: 700; }
     .page-hero { background: var(--clay); padding: 64px 32px 56px; text-align: center; }
     .page-hero h1 { font-size: clamp(32px, 5vw, 52px); font-weight: 800; color: var(--white); margin-bottom: 12px; }
